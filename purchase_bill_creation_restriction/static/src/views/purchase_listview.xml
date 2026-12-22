@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-name="purchase_bill_creation_restriction.ListView" t-inherit="purchase.ListView" t-inherit-mode="extension">
         <xpath expr="//PurchaseFileUploader" position="attributes">
-            <attribute name="t-if">canCreateVendorBills</attribute>
+            <attribute name="t-if">this.canCreateVendorBills</attribute>
         </xpath>
     </t>
 </templates>

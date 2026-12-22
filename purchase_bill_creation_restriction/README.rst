@@ -8,6 +8,8 @@ Restricción de creación de facturas desde compras
 
 |badge1|
 
+Esta versión del módulo es para Odoo 20.0.
+
 En Odoo estándar, cualquier usuario de **Compras** puede crear facturas de
 proveedor desde una orden de compra, aunque no tenga acceso a
 **Contabilidad**: la factura queda en borrador y ese usuario después no la
