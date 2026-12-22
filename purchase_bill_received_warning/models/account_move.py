@@ -42,7 +42,7 @@ class AccountMove(models.Model):
                 lambda aml: aml.move_id != self._origin and aml.move_id.state != "cancel"
             )
             for aml in other_lines | bill_lines.filtered(lambda aml: aml.purchase_line_id == purchase_line):
-                qty = aml.product_uom_id._compute_quantity(aml.quantity, purchase_line.product_uom_id)
+                qty = aml.product_uom_id._compute_quantity(aml.quantity, purchase_line.uom_id)
                 billed += -qty if aml.move_id.move_type == "in_refund" else qty
             received = purchase_line.qty_received
             if float_compare(billed, received, precision_digits=precision) > 0:
@@ -91,7 +91,7 @@ class AccountMove(models.Model):
         body = Markup("").join(
             Markup("<tr><td>%s</td><td>%s</td>%s</tr>")
             % (
-                line.product_id.display_name or line.name,
+                line.product_id.display_name or line.label,
                 line.order_id.name,
                 Markup("").join(
                     Markup("<td class='text-end'>%s</td>") % fmt(qty)

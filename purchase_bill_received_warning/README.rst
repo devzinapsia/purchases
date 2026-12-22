@@ -8,6 +8,8 @@ Aviso de facturado sin recibir en compras
 
 |badge1|
 
+Esta versión del módulo es para Odoo 20.0.
+
 Cuando los productos se facturan **sobre cantidades ordenadas**,
 **Crear Factura** propone todo lo pedido aunque la mercadería todavía no haya
 llegado. Es útil cuando el proveedor factura o pide un anticipo antes de

@@ -1,7 +1,7 @@
 {
     "name": "Aviso de facturado sin recibir en compras",
     "summary": "Avisa en la factura de proveedor cuando se factura más de lo recibido en la orden de compra",
-    "version": "19.0.1.1.0",
+    "version": "20.0.1.1.0",
     "category": "Inventory/Purchase",
     "license": "AGPL-3",
     "author": "Zinapsia",
