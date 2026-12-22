@@ -34,7 +34,10 @@ class TestUploadBillButton(HttpCase):
         cls.env["purchase.order"].create({"partner_id": cls.env["res.partner"].create({"name": "Vendor"}).id})
 
     def _check_button(self, login, groups, shown):
-        new_test_user(self.env, login=login, groups=groups)
+        user = new_test_user(self.env, login=login, groups=groups)
+        # A dark system theme makes Odoo Enterprise reload the page once.
+        if "color_scheme" in user._fields:
+            self.env["res.users.settings"]._find_or_create_for_user(user).color_scheme = "light"
         self.browser_js("/odoo/action-purchase.purchase_rfq", CODE % shown, login=login)
 
     def test_hidden_without_permission(self):
